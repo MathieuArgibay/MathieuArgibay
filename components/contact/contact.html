@@ -11,10 +11,12 @@
     </div>
 
     <div class="contact-block__card">
-      <form class="contact-block__form" data-contact-form novalidate>
+      <form class="contact-block__form" data-contact-form method="post">
         <input
           type="text"
           name="name"
+          aria-label="Votre nom"
+          maxlength="150"
           placeholder="Votre nom"
           autocomplete="name"
           required
@@ -23,6 +25,8 @@
         <input
           type="email"
           name="email"
+          aria-label="Votre adresse email"
+          maxlength="254"
           placeholder="Votre email"
           autocomplete="email"
           required
@@ -30,6 +34,8 @@
 
         <textarea
           name="message"
+          aria-label="Votre message"
+          maxlength="5000"
           placeholder="Votre message"
           rows="6"
           required
@@ -64,8 +70,10 @@
       <p
         class="contact-block__message"
         data-contact-message
+        role="status"
         aria-live="polite"
       ></p>
+      <p class="contact-fallback">Vous pouvez également me contacter par <a href="mailto:argibay.mathieu@gmail.com">email</a>.</p>
     </div>
   </div>
 </section>
