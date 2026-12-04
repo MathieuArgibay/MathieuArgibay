@@ -332,3 +332,12 @@
     transform: translateY(-16px);
   }
 }
+
+/* États accessibles et solution de contact alternative */
+.contact-block__submit:disabled { opacity: .65; cursor: not-allowed; }
+.contact-block__message[data-type="error"] { color: #e35d6a; }
+.contact-block__message[data-type="success"] { color: #3ba66b; }
+.theme-switch:checked ~ .page .contact-block__message[data-type="error"] { color: #a51d35; }
+.theme-switch:checked ~ .page .contact-block__message[data-type="success"] { color: #17653c; }
+.contact-fallback { font-size: .9rem; text-align: center; margin: .75rem 0 0; overflow-wrap: anywhere; }
+.contact-fallback a { color: inherit; text-decoration: underline; }

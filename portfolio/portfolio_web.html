@@ -2,13 +2,10 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>Mathieu Argibay</title>
+    <title>Portfolio web – Mathieu Argibay</title>
     <link rel="shortcut icon" href="/img/mayellow.png" type="image/png" />
-    <meta
-      name="description"
-      content="Développeur web passionné, spécialisé en HTML, CSS, JavaScript, PHP et Symfony.
-    Création de sites web performants, responsive, et optimisés ...onible pour des projets de développement front-end et back-end."
-    />
+    <meta name="description" content="Découvrez mes projets de développement web, sites vitrine, e-commerce et applications Symfony." />
+    <link rel="canonical" href="https://mathieuargibay.vercel.app/portfolio/portfolio_web.html" />
     <meta
       name="keywords"
       content="Développeur web, HTML, CSS, JavaScript, PHP, Symfony, Front-end, Back-end, développement web,
@@ -18,17 +15,17 @@
     <!-- Open Graph Meta Tags -->
     <meta
       property="og:title"
-      content="CV - Développeur Web | Mathieu Argibay"
+      content="Portfolio web – Mathieu Argibay"
     />
     <meta
       property="og:description"
-      content="Développeur web spécialisé en HTML, CSS, JavaScript, PHP et Symfony. Passionné par la création de sites web performants et optimisés SEO. Consultez mon CV pour découvrir mes compétences en développement front-end et back-end."
+      content="Découvrez mes réalisations en développement web et applications Symfony."
     />
     <meta
       property="og:image"
       content="https://mathieuargibay.vercel.app/img/mayellow.png"
     />
-    <meta property="og:url" content="https://mathieuargibay.vercel.app/" />
+    <meta property="og:url" content="https://mathieuargibay.vercel.app/portfolio/portfolio_web.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
 
@@ -63,7 +60,7 @@
       type="text/javascript"
       src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
     ></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
   </head>
   <body>
     <!-- Checkbox de thème (CSS only) -->
@@ -142,7 +139,7 @@
             class="btn-cv"
             href="https://mathieuargibay.vercel.app/file/MathieuArgibay.pdf"
             download
-            target="_blank"
+            target="_blank" rel="noopener noreferrer"
             title="Télécharger mon CV"
             >Télécharger mon CV</a
           >
@@ -294,7 +291,7 @@
               </p>
               <a
                 href="https://www.barbaraguyot.fr"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="btn btn-view"
                 >Visiter le site</a
               >
@@ -318,7 +315,7 @@
               <span class="modal-close">&times;</span>
 
               <div class="carousel-slide active">
-                <video
+                <video preload="none"
                   src="/img/petalescreen/accueil.mp4"
                   controls
                   muted
@@ -328,7 +325,7 @@
                 </p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/petalescreen/navigation.mp4"
                   controls
                   muted
@@ -336,7 +333,7 @@
                 <p class="carousel-caption">2- Navigation - version mobile</p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/petalescreen/connexionpanier.mp4"
                   controls
                   muted
@@ -346,7 +343,7 @@
                 </p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/petalescreen/validationpanier.mp4"
                   controls
                   muted
@@ -356,7 +353,7 @@
                 </p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/petalescreen/profilpanier.mp4"
                   controls
                   muted
@@ -366,7 +363,7 @@
                 </p>
               </div>
               <div class="carousel-slide">
-                <video src="/img/petalescreen/admin.mp4" controls muted></video>
+                <video preload="none" src="/img/petalescreen/admin.mp4" controls muted></video>
                 <p class="carousel-caption">
                   6- Administration - version mobile
                 </p>
@@ -387,15 +384,15 @@
               <span class="modal-close">&times;</span>
 
               <div class="carousel-slide active">
-                <video src="/img/logscreen/serveur.mp4" controls muted></video>
+                <video preload="none" src="/img/logscreen/serveur.mp4" controls muted></video>
                 <p class="carousel-caption">1- Graphique serveur</p>
               </div>
               <div class="carousel-slide">
-                <video src="/img/logscreen/domaine.mp4" controls muted></video>
+                <video preload="none" src="/img/logscreen/domaine.mp4" controls muted></video>
                 <p class="carousel-caption">2- Liste des domaines</p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/logscreen/domainegraph.mp4"
                   controls
                   muted
@@ -403,11 +400,11 @@
                 <p class="carousel-caption">3- Graphique domaine</p>
               </div>
               <div class="carousel-slide">
-                <video src="/img/logscreen/site.mp4" controls muted></video>
+                <video preload="none" src="/img/logscreen/site.mp4" controls muted></video>
                 <p class="carousel-caption">4- Liste des sites</p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/logscreen/adresseip.mp4"
                   controls
                   muted
@@ -415,7 +412,7 @@
                 <p class="carousel-caption">5- Liste des adresses ip</p>
               </div>
               <div class="carousel-slide">
-                <video
+                <video preload="none"
                   src="/img/logscreen/gestionseuil.mp4"
                   controls
                   muted
@@ -423,7 +420,7 @@
                 <p class="carousel-caption">6- Gestion des seuils</p>
               </div>
               <div class="carousel-slide">
-                <video src="/img/logscreen/alertes.mp4" controls muted></video>
+                <video preload="none" src="/img/logscreen/alertes.mp4" controls muted></video>
                 <p class="carousel-caption">
                   7- Liste des alertes et notifications
                 </p>
@@ -439,7 +436,7 @@
       </main>
 
       <!-- CONTACT -->
-      <div data-contact></div>
+      <div data-contact><p class="contact-fallback">Vous pouvez également me contacter par <a href="mailto:argibay.mathieu@gmail.com">email</a>.</p></div>
       <script src="/script/contact-form.js"></script>
       <script src="/components/contact/contact.js"></script>
 
@@ -448,7 +445,7 @@
       <script src="/components/footer/footer.js"></script>
 
       <!-- Bouton "Retour en haut" -->
-      <button id="back-to-top"><i class="fas fa-arrow-up"></i></button>
+      <button id="back-to-top" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
     </div>
     <!-- Script principal -->
     <script type="text/javascript" src="/script/script.js"></script>

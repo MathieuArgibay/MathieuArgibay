@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <title>Portfolio vidéo – Mathieu Argibay</title>
+    <meta name="description" content="Montage vidéo, reels, shorts et contenus promotionnels : découvrez mes réalisations." />
+    <link rel="canonical" href="https://mathieuargibay.vercel.app/portfolio/portfolio_video.html" />
+    <meta property="og:title" content="Portfolio vidéo – Mathieu Argibay" />
+    <meta property="og:description" content="Montage vidéo, reels, shorts et contenus promotionnels : découvrez mes réalisations." />
+    <meta property="og:url" content="https://mathieuargibay.vercel.app/portfolio/portfolio_video.html" />
+    <meta property="og:image" content="https://mathieuargibay.vercel.app/img/mayellow.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="shortcut icon" href="/img/mayellow.png" type="image/png" />
     <!-- Lien vers Font Awesome pour les icônes -->
@@ -22,7 +30,6 @@
       type="text/javascript"
       src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
     ></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 
     <link rel="stylesheet" href="/css/portfolio_video.css" />
   </head>
@@ -250,7 +257,7 @@
               </button>
               <a
                 href="https://www.youtube.com/watch?v=PAd7KIk2Yfc"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="video-btn video-btn--ghost"
               >
                 YouTube
@@ -294,7 +301,7 @@
               </button>
               <a
                 href="https://www.youtube.com/shorts/bzIGnkWTQWQ"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="video-btn video-btn--ghost"
               >
                 YouTube
@@ -343,7 +350,7 @@
               </button>
               <a
                 href="https://www.youtube.com/shorts/5Uq0NH6JLys"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="video-btn video-btn--ghost"
               >
                 YouTube
@@ -355,7 +362,7 @@
     </main>
 
     <!-- CONTACT -->
-    <div data-contact></div>
+    <div data-contact><p class="contact-fallback">Vous pouvez également me contacter par <a href="mailto:argibay.mathieu@gmail.com">email</a>.</p></div>
     <script src="/script/contact-form.js"></script>
     <script src="/components/contact/contact.js"></script>
 
@@ -364,10 +371,10 @@
     <!-- MODAL VIDEO -->
     <div id="video-modal" class="video-modal">
       <div class="video-modal-content">
-        <span class="video-modal-close">&times;</span>
+        <button type="button" class="video-modal-close" aria-label="Fermer la vidéo">&times;</button>
         <iframe
           id="video-modal-iframe"
-          src=""
+          title="Lecteur vidéo"
           frameborder="0"
           allow="autoplay; encrypted-media"
           allowfullscreen

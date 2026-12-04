@@ -471,3 +471,5 @@ body {
     padding: 1.5rem 1.1rem;
   }
 }
+
+button.video-modal-close { background: transparent; border: 0; font: inherit; font-size: 2rem; color: inherit; cursor: pointer; }

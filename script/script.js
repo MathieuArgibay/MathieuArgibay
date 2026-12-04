@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Animation des sections
   // =========================
   const sections = document.querySelectorAll("section");
-  if (sections.length) {
+  if (sections.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver(
       function (entries) {
         entries.forEach((entry) => {
@@ -88,6 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const modal = document.getElementById(modalId);
         if (modal) {
           modal.classList.add("show");
+          modal.dispatchEvent(new Event("show"));
           document.body.style.overflow = "hidden";
         }
       });
@@ -98,15 +99,24 @@ document.addEventListener("DOMContentLoaded", function () {
         const modal = closeBtn.closest(".modal");
         if (modal) {
           modal.classList.remove("show");
+          modal.querySelectorAll("video").forEach(video => video.pause());
           document.body.style.overflow = "";
         }
       });
     });
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.querySelectorAll(".modal.show").forEach(modal => {
+        modal.classList.remove("show");
+        modal.querySelectorAll("video").forEach(video => video.pause());
+        document.body.style.overflow = "";
+      });
+    });
     modals.forEach((modal) => {
       modal.addEventListener("click", (event) => {
         if (event.target === modal) {
           modal.classList.remove("show");
+          modal.querySelectorAll("video").forEach(video => video.pause());
           document.body.style.overflow = "";
         }
       });
@@ -116,15 +126,20 @@ document.addEventListener("DOMContentLoaded", function () {
       let current = 0;
 
       const showSlide = (index) => {
-        slides.forEach((img, i) => img.classList.toggle("active", i === index));
+        slides.forEach((img, i) => {
+          img.classList.toggle("active", i === index);
+          if (i !== index) img.querySelectorAll("video").forEach(video => video.pause());
+        });
       };
 
       modal.querySelector(".carousel-prev")?.addEventListener("click", () => {
+        if (!slides.length) return;
         current = (current - 1 + slides.length) % slides.length;
         showSlide(current);
       });
 
       modal.querySelector(".carousel-next")?.addEventListener("click", () => {
+        if (!slides.length) return;
         current = (current + 1) % slides.length;
         showSlide(current);
       });
@@ -161,63 +176,4 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // =========================
-  // Formulaire (EmailJS + reCAPTCHA + Redirection)
-  // =========================
-  // const form = document.getElementById("contact-form");
-  // const formMessage = document.getElementById("form-message");
-  // const loadingSpinner = document.getElementById("loading-spinner");
-
-  // if (form) {
-  //     if (typeof emailjs !== 'undefined') {
-  //         emailjs.init("w-BEFMqJhqCDsKvY2");
-  //     }
-
-  //     form.addEventListener("submit", function (event) {
-  //         event.preventDefault();
-
-  //         // Vérification reCAPTCHA
-  //         if (typeof grecaptcha !== "undefined") {
-  //             const recaptchaResponse = grecaptcha.getResponse();
-  //             if (recaptchaResponse.length === 0) {
-  //                 formMessage.textContent = "Merci de vérifier le reCAPTCHA.";
-  //                 formMessage.style.color = "red";
-  //                 return;
-  //             }
-  //         }
-
-  //         loadingSpinner.style.display = "flex";
-  //         const userEmail = form.querySelector("input[name='email']").value;
-  //         const userName = form.querySelector("input[name='name']").value;
-
-  //         // Envoi EmailJS
-  //         emailjs.sendForm('service_1cjyzga', 'template_cgjz1bk', this)
-  //             .then(() => {
-  //                 // Réponse automatique puis redirection
-  //                 sendAutoResponse(userName, userEmail)
-  //                     .finally(() => window.location.href = '/confirmation.html');
-  //                 formMessage.textContent = "Message envoyé avec succès !";
-  //                 formMessage.style.color = "green";
-  //             })
-  //             .catch(() => {
-  //                 formMessage.textContent = "Erreur lors de l'envoi. Veuillez réessayer.";
-  //                 formMessage.style.color = "red";
-  //             })
-  //             .finally(() => {
-  //                 loadingSpinner.style.display = "none";
-  //                 form.reset();
-  //                 if (typeof grecaptcha !== "undefined") grecaptcha.reset();
-  //             });
-  //     });
-
-  //     function sendAutoResponse(userName, userEmail) {
-  //         return new Promise((resolve, reject) => {
-  //             if (!userEmail || !userName) return reject("Données manquantes");
-  //             const params = { user_name: userName, user_email: userEmail };
-  //             emailjs.send('service_1cjyzga', 'template_u8y4np8', params)
-  //                 .then(resolve)
-  //                 .catch(reject);
-  //         });
-  //     }
-  // }
 });

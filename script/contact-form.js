@@ -1,170 +1,121 @@
 (function () {
-  let emailJsInitialized = false;
+  const serviceId = "service_1cjyzga";
+  const contactTemplate = "template_cgjz1bk";
+  const replyTemplate = "template_u8y4np8";
+  const publicKey = "w-BEFMqJhqCDsKvY2";
+  const fallback = "Vous pouvez aussi me contacter par email.";
+  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-  function initEmailJsOnce() {
-    if (emailJsInitialized) return;
-    if (typeof window.emailjs === "undefined") {
-      console.warn("EmailJS n'est pas chargé.");
-      return;
-    }
-
-    window.emailjs.init("w-BEFMqJhqCDsKvY2");
-    emailJsInitialized = true;
-  }
-
-  function getRecaptchaResponse(captchaElement) {
-    if (typeof window.grecaptcha === "undefined" || !captchaElement) {
-      return "";
-    }
-
-    const widgetId = captchaElement.dataset.widgetId;
-    if (widgetId === undefined) return "";
-
-    try {
-      return window.grecaptcha.getResponse(Number(widgetId));
-    } catch (error) {
-      console.error("Erreur lecture reCAPTCHA :", error);
-      return "";
-    }
-  }
-
-  function resetRecaptcha(captchaElement) {
-    if (typeof window.grecaptcha === "undefined" || !captchaElement) return;
-
-    const widgetId = captchaElement.dataset.widgetId;
-    if (widgetId === undefined) return;
-
-    try {
-      window.grecaptcha.reset(Number(widgetId));
-    } catch (error) {
-      console.error("Erreur reset reCAPTCHA :", error);
-    }
-  }
-
-  function showLoader(form) {
-    const section = form.closest(".contact-block");
-    const loader =
-      section?.parentElement?.querySelector("[data-contact-loader]") ||
-      document.querySelector("[data-contact-loader]");
-    if (loader) {
-      loader.style.display = "flex";
-    }
-  }
-
-  function hideLoader(form) {
-    const section = form.closest(".contact-block");
-    const loader =
-      section?.parentElement?.querySelector("[data-contact-loader]") ||
-      document.querySelector("[data-contact-loader]");
-    if (loader) {
-      loader.style.display = "none";
-    }
-  }
-
-  function setFormMessage(form, text, type = "info") {
-    const section = form.closest(".contact-block");
-    const message = section?.querySelector("[data-contact-message]");
+  function setMessage(form, text, type = "info") {
+    const message = form.closest(".contact-block")?.querySelector("[data-contact-message]");
     if (!message) return;
-
     message.textContent = text;
-
-    if (type === "success") {
-      message.style.color = "green";
-      return;
-    }
-
-    if (type === "error") {
-      message.style.color = "red";
-      return;
-    }
-
-    message.style.color = "";
+    message.dataset.type = type;
   }
 
-  function sendAutoResponse(userName, userEmail) {
-    if (!userEmail || !userName) {
-      return Promise.reject(
-        new Error("Données manquantes pour la réponse automatique."),
-      );
-    }
+  function widgetId(captcha) {
+    const id = captcha?.dataset.widgetId;
+    return id !== undefined && /^\d+$/.test(id) ? Number(id) : null;
+  }
 
-    const params = {
-      user_name: userName,
-      user_email: userEmail,
-    };
+  function resetCaptcha(id) {
+    try { window.grecaptcha?.reset(id); }
+    catch (error) { console.warn("Réinitialisation reCAPTCHA :", error); }
+  }
 
-    return window.emailjs.send("service_1cjyzga", "template_u8y4np8", params);
+  function errorMessage(error) {
+    const status = Number(error?.status);
+    if (status === 429) return "Trop de tentatives. Patientez avant de réessayer.";
+    if (status === 0 || !status) return "Impossible de joindre le service d’envoi. Vérifiez votre connexion.";
+    if (status === 400 || status === 401 || status === 403 || status === 422) return "Le service d’envoi a refusé la demande. Vérifiez de nouveau le reCAPTCHA ou contactez-moi par email.";
+    return "Le service d’envoi rencontre une erreur. Réessayez dans quelques instants.";
   }
 
   function bindContactForm(form) {
-    if (!form || form.dataset.bound === "true") return;
+    if (form.dataset.bound === "true") return;
     form.dataset.bound = "true";
+    const button = form.querySelector('button[type="submit"]');
+    const loader = form.closest("[data-contact]")?.querySelector("[data-contact-loader]");
+    let submitting = false;
+    let sent = false;
 
-    form.addEventListener("submit", async function (event) {
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+      if (submitting || sent) return;
+      const name = form.elements.namedItem("name");
+      const email = form.elements.namedItem("email");
+      const message = form.elements.namedItem("message");
+      for (const field of [name, email, message]) {
+        field.value = field.value.trim();
+      }
+      if (!form.reportValidity()) return;
 
-      initEmailJsOnce();
-
-      if (typeof window.emailjs === "undefined") {
-        setFormMessage(
-          form,
-          "Le service d’envoi est indisponible pour le moment.",
-          "error",
-        );
+      if (typeof window.emailjs?.send !== "function") {
+        setMessage(form, "Le service d’envoi est indisponible. " + fallback, "error");
+        return;
+      }
+      const captcha = form.querySelector(".g-recaptcha");
+      const id = widgetId(captcha);
+      if (id === null || typeof window.grecaptcha?.getResponse !== "function") {
+        setMessage(form, captcha?.dataset.failed === "true" ?
+          "La protection anti-spam n’a pas pu être chargée. " + fallback :
+          "La protection anti-spam est en cours de chargement. Réessayez dans quelques instants.", "error");
+        return;
+      }
+      let token;
+      try { token = window.grecaptcha.getResponse(id); }
+      catch (error) {
+        setMessage(form, "La vérification anti-spam est indisponible. " + fallback, "error");
+        return;
+      }
+      if (!token) {
+        setMessage(form, "Merci de valider la vérification anti-spam.", "error");
         return;
       }
 
-      const captchaElement = form.querySelector(".g-recaptcha");
-      const recaptchaResponse = getRecaptchaResponse(captchaElement);
-
-      if (!recaptchaResponse) {
-        setFormMessage(form, "Merci de vérifier le reCAPTCHA.", "error");
-        return;
-      }
-
-      const emailInput = form.querySelector("input[name='email']");
-      const nameInput = form.querySelector("input[name='name']");
-      const userEmail = emailInput?.value?.trim() || "";
-      const userName = nameInput?.value?.trim() || "";
-
+      submitting = true;
+      if (button) button.disabled = true;
+      form.setAttribute("aria-busy", "true");
+      if (loader) loader.style.display = "flex";
+      setMessage(form, "Envoi du message…");
+      const values = { name: name.value, email: email.value, message: message.value };
       try {
-        showLoader(form);
-        setFormMessage(form, "");
-
-        await window.emailjs.sendForm(
-          "service_1cjyzga",
-          "template_cgjz1bk",
-          form,
-        );
-
-        try {
-          await sendAutoResponse(userName, userEmail);
-        } catch (autoResponseError) {
-          console.warn("Réponse automatique non envoyée :", autoResponseError);
-        }
-
-        setFormMessage(form, "Message envoyé avec succès !", "success");
+        await window.emailjs.send(serviceId, contactTemplate, {
+          ...values,
+          "g-recaptcha-response": token
+        }, { publicKey });
+        sent = true;
+        setMessage(form, "Votre message a été transmis.", "success");
         form.reset();
-        resetRecaptcha(captchaElement);
-
-        window.location.href = "/confirmation.html";
+        resetCaptcha(id);
+        // EmailJS limite les requêtes à une par seconde. La confirmation est
+        // indépendante de la réussite du message principal.
+        try {
+          await delay(1100);
+          await window.emailjs.send(serviceId, replyTemplate, {
+            user_name: values.name,
+            user_email: values.email
+          }, { publicKey });
+        } catch (error) {
+          console.warn("Accusé de réception non envoyé :", error?.status);
+        }
+        window.location.assign("/confirmation.html");
       } catch (error) {
-        console.error("Erreur envoi formulaire :", error);
-        setFormMessage(
-          form,
-          "Erreur lors de l'envoi. Veuillez réessayer.",
-          "error",
-        );
+        if (sent) {
+          setMessage(form, "Votre message a été transmis.", "success");
+          return;
+        }
+        console.error("Échec EmailJS :", error?.status, error?.text || error?.message);
+        setMessage(form, errorMessage(error) + " " + fallback, "error");
+        resetCaptcha(id);
       } finally {
-        hideLoader(form);
+        submitting = false;
+        form.removeAttribute("aria-busy");
+        if (button) button.disabled = sent;
+        if (loader) loader.style.display = "none";
       }
     });
   }
 
-  function initContactForms() {
-    const forms = document.querySelectorAll("[data-contact-form]");
-    forms.forEach(bindContactForm);
-  }
-
-  window.initContactForms = initContactForms;
+  window.initContactForms = () => document.querySelectorAll("[data-contact-form]").forEach(bindContactForm);
 })();
