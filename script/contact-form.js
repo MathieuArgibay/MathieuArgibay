@@ -1,10 +1,8 @@
 (function () {
   const serviceId = "service_1cjyzga";
   const contactTemplate = "template_cgjz1bk";
-  const replyTemplate = "template_u8y4np8";
   const publicKey = "w-BEFMqJhqCDsKvY2";
   const fallback = "Vous pouvez aussi me contacter par email.";
-  const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
   function setMessage(form, text, type = "info") {
     const message = form.closest(".contact-block")?.querySelector("[data-contact-message]");
@@ -82,23 +80,15 @@
       try {
         await window.emailjs.send(serviceId, contactTemplate, {
           ...values,
+          user_name: values.name,
+          user_email: values.email,
           "g-recaptcha-response": token
         }, { publicKey });
         sent = true;
         setMessage(form, "Votre message a été transmis.", "success");
         form.reset();
         resetCaptcha(id);
-        // EmailJS limite les requêtes à une par seconde. La confirmation est
-        // indépendante de la réussite du message principal.
-        try {
-          await delay(1100);
-          await window.emailjs.send(serviceId, replyTemplate, {
-            user_name: values.name,
-            user_email: values.email
-          }, { publicKey });
-        } catch (error) {
-          console.warn("Accusé de réception non envoyé :", error?.status);
-        }
+        // Le template de réponse est lié au template principal dans EmailJS.
         window.location.assign("/confirmation.html");
       } catch (error) {
         if (sent) {
