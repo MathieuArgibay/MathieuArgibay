@@ -1,76 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Mathieu Argibay</title>
-    <link rel="canonical" href="https://mathieuargibay.vercel.app/portfolio/portfolio_web.html">
-    <link rel="shortcut icon" href="/img/mayellow.png" type="image/png">
-    <meta name="description" content="Développeur web passionné, spécialisé en HTML, CSS, JavaScript, PHP et Symfony.
-    Création de sites web performants, responsive, et optimisés SEO. Disponible pour des projets de développement front-end et back-end.">
-    <meta name="keywords" content="Développeur web, HTML, CSS, JavaScript, PHP, Symfony, Front-end, Back-end, développement web,
-     sites web responsive, SEO, Angoulême, projets web, création de site, développeur full-stack">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Portfolio web – Mathieu Argibay</title>
+    <link rel="shortcut icon" href="/img/mayellow.png" type="image/png" />
+    <meta name="description" content="Découvrez mes projets de développement web, sites vitrine, e-commerce et applications Symfony." />
+    <link rel="canonical" href="https://mathieuargibay.vercel.app/portfolio/portfolio_web.html" />
+    <meta
+      name="keywords"
+      content="Développeur web, HTML, CSS, JavaScript, PHP, Symfony, Front-end, Back-end, développement web,
+     sites web responsive, SEO, Angoulême, projets web, création de site, développeur full-stack"
+    />
 
-        <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="CV - Développeur Web | Mathieu Argibay" />
-    <meta property="og:description" content="Développeur web spécialisé en HTML, CSS, JavaScript, PHP et Symfony. Passionné par la création de sites web performants et optimisés SEO. Consultez mon CV pour découvrir mes compétences en développement front-end et back-end." />
-    <meta property="og:image" content="https://mathieuargibay.vercel.app/img/mayellow.png" />
-    <meta property="og:url" content="https://mathieuargibay.vercel.app/" />
+    <!-- Open Graph Meta Tags -->
+    <meta
+      property="og:title"
+      content="Portfolio web – Mathieu Argibay"
+    />
+    <meta
+      property="og:description"
+      content="Découvrez mes réalisations en développement web et applications Symfony."
+    />
+    <meta
+      property="og:image"
+      content="https://mathieuargibay.vercel.app/img/mayellow.png"
+    />
+    <meta property="og:url" content="https://mathieuargibay.vercel.app/portfolio/portfolio_web.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
 
-    <meta name="format-detection" content="telephone=no">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- Lien vers la feuille de style CSS -->
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/portfolio_web.css" />
+
     <!-- Importation des polices Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Lien vers Font Awesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
     <!-- Lien vers animate.css pour les animations -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-    <!-- Script pour Font Awesome -->
-    <script type="text/javascript"src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
 
+    <!-- EmailJS + reCAPTCHA -->
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
+    ></script>
+
+  <link rel="stylesheet" href="/css/professional.css">
+<script src="/script/professional.js" defer></script>
 </head>
-<body>
-    <header id="header">
-        <div class="logo-main"><img src="/img/mayellow.png" alt="Logo principal"></div>
-        <h1 class="animate__animated animate__backInDown">Mathieu Argibay</h1>
-        <h2>Développeur Web Full Stack</h2>
-    </header>
+  <body class="ma-site ma-web">
+    <!-- Checkbox de thème (CSS only) -->
+    <input
+      type="checkbox"
+      id="theme-switch"
+      class="theme-switch"
+      />
 
-    <!-- Menu de navigation amélioré -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo"><img src="/img/mayellow.png" alt="Logo"></div>
-            <div class="nav-toggle">
-                <div class="bar"></div>
-            </div>
+    <!-- Bouton visuel pour changer de thème -->
+    
 
-            <button id="theme-toggle" aria-label="Changer le thème">🌙</button>
+    <div class="page">
+      <!-- Fond décoratif -->
+      <!-- <div class="choice-bg-gradient"></div>
+    <div class="choice-bg-grid"></div>
+    <div class="choice-bg-orb orb--left"></div>
+    <div class="choice-bg-orb orb--right"></div> -->
 
-            <ul class="nav-menu">
-                <li><a href="/index.html">Accueil</a></li>
-                <li><a href="#about">À Propos</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#footer">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-    <main>
-        <section id="about">
-            <h3>À Propos</h3>
-            <p>Je suis attentif aux détails et j'aime concevoir des interfaces pratiques et harmonieuses.</p>
-            <p>Chaque projet est pour moi l'occasion de trouver l'équilibre entre design et fonctionnalité.</p>
-            <a class="btn-cv" href="#contact" title="Contactez-moi">Contactez-moi</a>
-            <a class="btn-cv" href="https://mathieuargibay.vercel.app/file/MathieuArgibay.pdf" download target="_blank" rel="noopener noreferrer" title="Télécharger mon CV">Télécharger mon CV</a>
+      <a class="ma-skip" href="#main-content">Aller au contenu</a>
+<nav class="ma-nav" aria-label="Navigation principale"><div class="ma-nav-inner">
+<a class="ma-brand" href="/"><img src="/img/mayellow.png" alt="" width="42" height="42"><span>Mathieu Argibay<small>Création digitale</small></span></a>
+<div class="ma-nav-links"><a href="/" >Accueil</a><a href="/#services">Services</a><a href="/portfolio/choice.html" aria-current="page">Réalisations</a><a class="ma-nav-cta" href="/#contact">Contact</a><button class="ma-theme" type="button" aria-label="Changer le thème" aria-pressed="false">☀</button></div>
+</div></nav><header class="ma-portfolio-hero" id="header"><p class="ma-kicker">Portfolio / Développement web</p><h1>Des interfaces utiles.<br><em>Des projets concrets.</em></h1><p>Mathieu Argibay · Développement web full stack et applications.</p><div class="ma-actions"><a class="ma-button" href="#projects">Voir les projets ↗</a><a class="ma-button ma-secondary" href="/portfolio/portfolio_video.html">Portfolio vidéo</a></div></header>
+
+      <main id="main-content">
+        <!-- À propos -->
+        <section id="about" class="ma-web-about"><h2>À propos</h2><p>Je conçois des interfaces pratiques et harmonieuses, avec une attention portée à l’expérience utilisateur et à la logique applicative.</p><div class="ma-actions"><a class="ma-button ma-secondary" href="#contact">Me contacter</a><a class="ma-button ma-secondary" href="/file/MathieuArgibay.pdf" download>Télécharger mon CV</a></div></section>
+
+        <!-- Compétences -->
+        <section id="projects">
+          <h2>Projets sélectionnés</h2>
+          <div class="projects-grid">
+            <!-- Projet 1 -->
+            <article class="project-card">
+              <img loading="lazy" src="/img/petalescreen/Accueil.png" alt="Boutique Les Pétales Enchantés" />
+              <h4>Les Pétales Enchantés</h4>
+              <p>
+                Boutique en ligne moderne avec une interface simple et
+                intuitive.
+              </p>
+              <button class="btn btn-view" data-modal="modal1">
+                Voir le projet
+              </button>
+            </article>
+
+            <!-- Projet 2 -->
+            <article class="project-card">
+              <img loading="lazy" src="/img/logscreen/Accueil.png" alt="Interface de l’application d’analyse de logs" />
+              <h4>Application d'analyse de log</h4>
+              <p>
+                Application web pour analyser les logs serveurs en temps réel.
+              </p>
+              <button class="btn btn-view" data-modal="modal2">
+                Voir le projet
+              </button>
+            </article>
+
+            <!-- Projet 3 -->
+            <article class="project-card">
+              <img loading="lazy" src="/img/resolvdeck/accueil.png" alt="Interface de l’application ResolvDeck" />
+              <h4>ResolvDeck</h4>
+              <p>Boîte à outils web et application Windows pour les techniciens IT : catalogue de logiciels, packs d’installation, inventaires et commandes de dépannage.</p>
+              <a href="https://resolvdeck.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-view">Découvrir ResolvDeck</a>
+            </article>
+
+            <!-- Projet 4 -->
+            <article class="project-card">
+              <img loading="lazy" src="/img/barbara.png" alt="Site Barbara à vos côtés" />
+              <h4>Barbara à vos côtés</h4>
+              <p>
+                Création d’un site vitrine WordPress pour promouvoir les
+                services d’aide à domicile, incluant une page de contact, une
+                présentation des services et un module de réservation.
+              </p>
+              <a
+                href="https://www.barbaraguyot.fr"
+                target="_blank" rel="noopener noreferrer"
+                class="btn btn-view"
+                >Visiter le site</a
+              >
+            </article>
+
+            <!-- Projet à venir (commenté comme dans ton fichier) -->
+            <!--
+          <article class="project-card">
+            <img src="/img/workinprogress.png" alt="Projet à venir">
+            <h4>Projet à venir</h4>
+            <p>Un nouveau projet est en préparation. Disponible prochainement !</p>
+            <button class="btn btn-view" disabled>À venir</button>
+          </article>
+          --></div>
         </section>
 
+        <!-- Projets -->
         <section id="skills">
-          <h3>Compétences</h3>
+          <h2>Compétences</h2>
           <div class="skills-grid">
             <!-- HTML5 & CSS3 -->
             <article class="skill-card">
@@ -82,7 +171,10 @@
                 <h4>HTML5 & CSS3</h4>
               </div>
               <div class="skill-back">
-                <p>Structure sémantique et mise en page responsive (Flexbox/Grid), accessibilité, animations légères.</p>
+                <p>
+                  Structure sémantique et mise en page responsive
+                  (Flexbox/Grid), accessibilité, animations légères.
+                </p>
               </div>
             </article>
 
@@ -93,7 +185,10 @@
                 <h4>JavaScript</h4>
               </div>
               <div class="skill-back">
-                <p>Interactions (menus, modales, éléments dynamiques). Utilisation ponctuelle de Bootstrap JS.</p>
+                <p>
+                  Interactions (menus, modales, éléments dynamiques).
+                  Utilisation ponctuelle de Bootstrap JS.
+                </p>
               </div>
             </article>
 
@@ -104,7 +199,10 @@
                 <h4>PHP</h4>
               </div>
               <div class="skill-back">
-                <p>POO, routing, formulaires, sécurité basique et accès aux données.</p>
+                <p>
+                  POO, routing, formulaires, sécurité basique et accès aux
+                  données.
+                </p>
               </div>
             </article>
 
@@ -115,7 +213,10 @@
                 <h4>Symfony</h4>
               </div>
               <div class="skill-back">
-                <p>Architecture MVC, Doctrine, Twig, validation, organisation modulaire de projets.</p>
+                <p>
+                  Architecture MVC, Doctrine, Twig, validation, organisation
+                  modulaire de projets.
+                </p>
               </div>
             </article>
 
@@ -126,7 +227,10 @@
                 <h4>WordPress</h4>
               </div>
               <div class="skill-back">
-                <p>Sites vitrines (Elementor), formulaires, SMTP, SEO (Rank Math), réservations (Amelia), perf & sécurité.</p>
+                <p>
+                  Sites vitrines (Elementor), formulaires, SMTP, SEO (Rank
+                  Math), réservations (Amelia), perf &amp; sécurité.
+                </p>
               </div>
             </article>
 
@@ -137,148 +241,155 @@
                 <h4>SQL</h4>
               </div>
               <div class="skill-back">
-                <p>Modélisation, requêtes et optimisation de bases relationnelles (SQL/Doctrine).</p>
+                <p>
+                  Modélisation, requêtes et optimisation de bases relationnelles
+                  (SQL/Doctrine).
+                </p>
               </div>
             </article>
           </div>
         </section>
 
-
-        <section id="projects">
-            <h3>Projets</h3>
-            <div class="projects-grid">
-                <!-- Projet 1 -->
-                <article class="project-card">
-                    <img src="/img/petalescreen/Accueil.png" alt="Projet 1">
-                    <h4>Les Pétales Enchantés</h4>
-                    <p>Boutique en ligne moderne avec une interface simple et intuitive. </p>
-                    <button class="btn btn-view" data-modal="modal1">Voir le projet</button>
-                </article>
-                <!-- Projet 2 -->
-                <article class="project-card">
-                    <img src="/img/logscreen/Accueil.png" alt="Projet 2">
-                    <h4>Application d'analyse de log</h4>
-                    <p>Application web pour analyser les logs serveurs en temps réel.</p>
-                    <button class="btn btn-view" data-modal="modal2">Voir le projet</button>
-                </article>
-                <!-- Projet 3 -->
-                <article class="project-card">
-                    <img src="/img/resolvdeck/accueil.png" alt="Interface de l’application ResolvDeck" />
-                    <h4>ResolvDeck</h4>
-                    <p>Boîte à outils web et application Windows pour les techniciens IT : catalogue de logiciels, packs d’installation, inventaires et commandes de dépannage.</p>
-                    <a href="https://resolvdeck.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-view">Découvrir ResolvDeck</a>
-                  </article>
-
-                <!-- Projet 4 -->
-                <article class="project-card project-upcoming">
-                    <img src="/img/barbara.png" alt="Projet 3">
-                    <h4>Barbara à vos côtés</h4>
-                    <p>Création d’un site vitrine WordPress pour promouvoir les services d’aide à domicile, incluant une page de contact, une présentation des services et un module de réservation.</p>
-                    <a href="https://www.barbaraguyot.fr" target="_blank" rel="noopener noreferrer" class="btn btn-view">Visiter le site</a>
-                </article>
-
-                <!-- Projet à venir -->
-                <!-- <article class="project-card project-upcoming">
-                    <img src="/img/workinprogress.png" alt="Projet à venir">
-                    <h4>Projet à venir</h4>
-                    <p>Un nouveau projet est en préparation. Disponible prochainement !</p>
-                    <button class="btn btn-view" disabled>À venir</button>
-                </article>                                                           -->
-                <!-- Ajoutez d'autres cartes de projets de la même manière -->
-            </div>
-            </div>
-        </section>
-
-        <!-- Modales pour les projets -->
         <!-- Modale du Projet 1 -->
         <div id="modal1" class="modal">
-            <div class="modal-content">
-                <div class="carousel">
-                    <span class="modal-close">&times;</span>
-                    <div class="carousel-slide active">
-                        <video preload="none" src="/img/petalescreen/accueil.mp4" controls muted></video>
-                        <p class="carousel-caption">1- Page d'accueil - version mobile</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/petalescreen/navigation.mp4" controls muted></video>
-                        <p class="carousel-caption">2- Navigation - version mobile</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/petalescreen/connexionpanier.mp4" controls muted></video>
-                        <p class="carousel-caption">3- Connexion et panier - version mobile</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/petalescreen/validationpanier.mp4" controls muted></video>
-                        <p class="carousel-caption">4- Validation panier - version mobile</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/petalescreen/profilpanier.mp4" controls muted></video>
-                        <p class="carousel-caption">5- Profil et panier - version mobile</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/petalescreen/admin.mp4" controls muted></video>
-                        <p class="carousel-caption">6- Administration - version mobile</p>
-                    </div>
-                    <button class="carousel-prev">&#10094;</button>
-                    <button class="carousel-next">&#10095;</button>
-                </div>
-                <div class="modal-caption">Les Pétales Enchantés</div>
+          <div class="modal-content">
+            <div class="carousel">
+              <button type="button" class="modal-close" aria-label="Fermer la présentation">&times;</button>
+
+              <div class="carousel-slide active">
+                <video preload="none"
+                  src="/img/petalescreen/accueil.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">
+                  1- Page d'accueil - version mobile
+                </p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/petalescreen/navigation.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">2- Navigation - version mobile</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/petalescreen/connexionpanier.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">
+                  3- Connexion et panier - version mobile
+                </p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/petalescreen/validationpanier.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">
+                  4- Validation panier - version mobile
+                </p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/petalescreen/profilpanier.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">
+                  5- Profil et panier - version mobile
+                </p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none" src="/img/petalescreen/admin.mp4" controls muted></video>
+                <p class="carousel-caption">
+                  6- Administration - version mobile
+                </p>
+              </div>
+
+              <button class="carousel-prev" aria-label="Précédent">&#10094;</button>
+              <button class="carousel-next" aria-label="Suivant">&#10095;</button>
             </div>
+
+            <div class="modal-caption">Les Pétales Enchantés</div>
+          </div>
         </div>
 
         <!-- Modale du Projet 2 -->
         <div id="modal2" class="modal">
-            <div class="modal-content">
-                <div class="carousel">
-                    <span class="modal-close">&times;</span>
-                    <div class="carousel-slide active">
-                        <video preload="none" src="/img/logscreen/serveur.mp4" controls muted></video>
-                        <p class="carousel-caption">1- Graphique serveur</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/domaine.mp4" controls muted></video>
-                        <p class="carousel-caption">2- Liste des domaines</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/domainegraph.mp4" controls muted></video>
-                        <p class="carousel-caption">3- Graphique domaine</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/site.mp4" controls muted></video>
-                        <p class="carousel-caption">4- Liste des sites</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/adresseip.mp4" controls muted></video>
-                        <p class="carousel-caption">5- Liste des adresses ip</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/gestionseuil.mp4" controls muted></video>
-                        <p class="carousel-caption">6- Gestion des seuils</p>
-                    </div>
-                    <div class="carousel-slide">
-                        <video preload="none" src="/img/logscreen/alertes.mp4" controls muted></video>
-                        <p class="carousel-caption">7- Liste des alertes et notifications</p>
-                    </div>
-                    <button class="carousel-prev">&#10094;</button>
-                    <button class="carousel-next">&#10095;</button>
-                </div>
-                <div class="modal-caption">Log Analyser</div>
+          <div class="modal-content">
+            <div class="carousel">
+              <button type="button" class="modal-close" aria-label="Fermer la présentation">&times;</button>
+
+              <div class="carousel-slide active">
+                <video preload="none" src="/img/logscreen/serveur.mp4" controls muted></video>
+                <p class="carousel-caption">1- Graphique serveur</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none" src="/img/logscreen/domaine.mp4" controls muted></video>
+                <p class="carousel-caption">2- Liste des domaines</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/logscreen/domainegraph.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">3- Graphique domaine</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none" src="/img/logscreen/site.mp4" controls muted></video>
+                <p class="carousel-caption">4- Liste des sites</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/logscreen/adresseip.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">5- Liste des adresses ip</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none"
+                  src="/img/logscreen/gestionseuil.mp4"
+                  controls
+                  muted
+                ></video>
+                <p class="carousel-caption">6- Gestion des seuils</p>
+              </div>
+              <div class="carousel-slide">
+                <video preload="none" src="/img/logscreen/alertes.mp4" controls muted></video>
+                <p class="carousel-caption">
+                  7- Liste des alertes et notifications
+                </p>
+              </div>
+
+              <button class="carousel-prev" aria-label="Précédent">&#10094;</button>
+              <button class="carousel-next" aria-label="Suivant">&#10095;</button>
             </div>
-    </main>
 
-    <div data-contact><p class="contact-fallback">Vous pouvez également me contacter par <a href="mailto:argibay.mathieu@gmail.com">email</a>.</p></div>
-    <script src="/script/contact-form.js"></script>
-    <script src="/components/contact/contact.js"></script>
+            <div class="modal-caption">Log Analyser</div>
+          </div>
+        </div>
+      </main>
 
+      <!-- CONTACT -->
+      <div data-contact><p class="contact-fallback">Vous pouvez également me contacter par <a href="mailto:argibay.mathieu@gmail.com">email</a>.</p></div>
+      <script src="/script/contact-form.js"></script>
+      <script src="/components/contact/contact.js"></script>
 
-    <!-- Footer -->
-    <div data-footer></div>
-    <script src="/components/footer/footer.js"></script>
+      <!-- Footer -->
+      <div data-footer></div>
+      <script src="/components/footer/footer.js"></script>
 
-    <!-- Bouton "Retour en haut" -->
-    <button id="back-to-top" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
-    <!-- Lien vers le fichier JavaScript -->
+      <!-- Bouton "Retour en haut" -->
+      <button id="back-to-top" aria-label="Revenir en haut"><i class="fas fa-arrow-up"></i></button>
+    </div>
+    <!-- Script principal -->
     <script type="text/javascript" src="/script/script.js"></script>
-        <!-- Inclusion du SDK EmailJS -->
-</body>
+  </body>
 </html>

@@ -32,11 +32,17 @@
     ></script>
 
     <link rel="stylesheet" href="/css/portfolio_video.css" />
-  </head>
+  <link rel="stylesheet" href="/css/professional.css">
+<script src="/script/professional.js" defer></script>
+</head>
 
-  <body>
+  <body class="ma-site ma-video">
     <!-- Bouton retour -->
-    <a href="/index.html" class="back-home-btn">Retour à l’accueil</a>
+    <a class="ma-skip" href="#main-content">Aller au contenu</a>
+<nav class="ma-nav" aria-label="Navigation principale"><div class="ma-nav-inner">
+<a class="ma-brand" href="/"><img loading="lazy" src="/img/mayellow.png" alt="" width="42" height="42"><span>Mathieu Argibay<small>Création digitale</small></span></a>
+<div class="ma-nav-links"><a href="/" >Accueil</a><a href="/#services">Services</a><a href="/portfolio/choice.html" aria-current="page">Réalisations</a><a class="ma-nav-cta" href="/#contact">Contact</a></div>
+</div></nav>
 
     <!-- Fond inspiré de choice.html -->
     <div class="choice-bg-gradient"></div>
@@ -44,7 +50,7 @@
     <div class="choice-bg-orb orb--left"></div>
     <div class="choice-bg-orb orb--right"></div>
 
-    <main class="video-page">
+    <main id="main-content" class="video-page">
       <!-- HERO -->
       <header class="video-hero">
         <p class="video-hero-label">Portfolio vidéo</p>
@@ -79,150 +85,18 @@
         <button class="filter-btn" data-filter="long">
           Longs formats / YouTube
         </button>
-        <button class="filter-btn" data-filter="client">Projets clients</button>
+        
       </section>
 
       <!-- GRILLE VIDÉOS -->
       <section class="video-grid" aria-label="Projets vidéo">
-        <template>
-          <!-- CARD 1 -->
-          <article class="video-card video-card--short" data-category="short">
-            <div class="video-thumb-wrapper">
-              <div class="video-thumb">
-                <img src="/img/barbara.png" alt="Reel dynamique" />
-                <div class="video-thumb-overlay">
-                  <span class="play-icon">▶</span>
-                </div>
-              </div>
-              <div class="video-duration">0:27</div>
-              <span class="video-tag">Contenu court</span>
-            </div>
-
-            <div class="video-card-body">
-              <h2 class="video-card-title">Reel dynamique</h2>
-              <p class="video-card-text">
-                Cuts rapides, petits zooms, rythme efficace pour les réseaux.
-              </p>
-
-              <ul class="video-card-meta-list">
-                <li>Habillage graphique</li>
-                <li>Optimisé TikTok / Instagram</li>
-              </ul>
-
-              <div class="video-card-actions">
-                <a href="#" class="video-btn video-btn--primary"
-                  >Voir la vidéo</a
-                >
-                <a href="#" class="video-btn video-btn--ghost">Détails</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 2 -->
-          <article class="video-card video-card--client" data-category="client">
-            <div class="video-thumb-wrapper">
-              <div class="video-thumb">
-                <img src="/img/fleurs.png" alt="Présentation client" />
-                <div class="video-thumb-overlay">
-                  <span class="play-icon">▶</span>
-                </div>
-              </div>
-              <div class="video-duration">1:42</div>
-              <span class="video-tag video-tag--pink">Client</span>
-            </div>
-
-            <div class="video-card-body">
-              <h2 class="video-card-title">Vidéo de présentation</h2>
-              <p class="video-card-text">
-                Storytelling simple, transitions propres, identité cohérente.
-              </p>
-
-              <ul class="video-card-meta-list">
-                <li>Fil conducteur</li>
-                <li>Habillage cohérent</li>
-              </ul>
-
-              <div class="video-card-actions">
-                <a href="#" class="video-btn video-btn--primary"
-                  >Voir la vidéo</a
-                >
-                <a href="#" class="video-btn video-btn--ghost">Détails</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 3 -->
-          <article class="video-card video-card--long" data-category="long">
-            <div class="video-thumb-wrapper">
-              <div class="video-thumb">
-                <img src="/img/codequest/accueil.png" alt="YouTube montage" />
-                <div class="video-thumb-overlay">
-                  <span class="play-icon">▶</span>
-                </div>
-              </div>
-              <div class="video-duration">8:13</div>
-              <span class="video-tag video-tag--blue">YouTube</span>
-            </div>
-
-            <div class="video-card-body">
-              <h2 class="video-card-title">Vidéo YouTube chapitrée</h2>
-              <p class="video-card-text">
-                Découpes, b-roll, narratif propre et lisible.
-              </p>
-
-              <ul class="video-card-meta-list">
-                <li>Montage long</li>
-                <li>B-roll + sous-titres</li>
-              </ul>
-
-              <div class="video-card-actions">
-                <a href="#" class="video-btn video-btn--primary"
-                  >Voir la vidéo</a
-                >
-                <a href="#" class="video-btn video-btn--ghost">Détails</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 4 -->
-          <article class="video-card video-card--short" data-category="short">
-            <div class="video-thumb-wrapper">
-              <div class="video-thumb">
-                <img src="/img/logscreen/Accueil.png" alt="Short sous-titres" />
-                <div class="video-thumb-overlay">
-                  <span class="play-icon">▶</span>
-                </div>
-              </div>
-              <div class="video-duration">0:35</div>
-              <span class="video-tag">Contenu court</span>
-            </div>
-
-            <div class="video-card-body">
-              <h2 class="video-card-title">Short avec sous-titres</h2>
-              <p class="video-card-text">
-                Punchlines, mots clés mis en valeur, transitions rapides.
-              </p>
-
-              <ul class="video-card-meta-list">
-                <li>Sous-titres dynamiques</li>
-                <li>Optimisé mobile</li>
-              </ul>
-
-              <div class="video-card-actions">
-                <a href="#" class="video-btn video-btn--primary"
-                  >Voir la vidéo</a
-                >
-                <a href="#" class="video-btn video-btn--ghost">Détails</a>
-              </div>
-            </div>
-          </article>
-        </template>
+        
 
         <!-- CARD – Histoire du drapeau français -->
         <article class="video-card video-card--long" data-category="long">
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
-              <img
+              <img loading="lazy"
                 src="/img/MiniatureDrapeauFr2.png"
                 alt="Histoire du drapeau français"
               />
@@ -251,7 +125,7 @@
             <div class="video-card-actions">
               <button
                 class="video-btn video-btn--primary open-video"
-                data-video="https://www.youtube.com/embed/PAd7KIk2Yfc"
+                data-video="https://www.youtube-nocookie.com/embed/PAd7KIk2Yfc"
               >
                 Voir la vidéo
               </button>
@@ -270,7 +144,7 @@
         <article class="video-card video-card--short" data-category="short">
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
-              <img src="/img/voyage.png" alt="voyage en images" />
+              <img loading="lazy" src="/img/voyage.png" alt="voyage en images" />
               <div class="video-thumb-overlay">
                 <span class="play-icon">▶</span>
               </div>
@@ -295,7 +169,7 @@
             <div class="video-card-actions">
               <button
                 class="video-btn video-btn--primary open-video"
-                data-video="https://www.youtube.com/embed/bzIGnkWTQWQ"
+                data-video="https://www.youtube-nocookie.com/embed/bzIGnkWTQWQ"
               >
                 Voir la vidéo
               </button>
@@ -314,7 +188,7 @@
         <article class="video-card video-card--short" data-category="short">
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
-              <img
+              <img loading="lazy"
                 src="/img/LaStrasbourgeoise.png"
                 alt="Miniature du Short YouTube : La Strasbourgeoise"
               />
@@ -344,7 +218,7 @@
             <div class="video-card-actions">
               <button
                 class="video-btn video-btn--primary open-video"
-                data-video="https://www.youtube.com/embed/5Uq0NH6JLys"
+                data-video="https://www.youtube-nocookie.com/embed/5Uq0NH6JLys"
               >
                 Voir la vidéo
               </button>

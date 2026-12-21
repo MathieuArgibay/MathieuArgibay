@@ -2,7 +2,7 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <title>Choisis ton univers – Mathieu Argibay</title>
+    <title>Réalisations web et vidéo – Mathieu Argibay</title>
     <meta name="description" content="Découvrez mes réalisations en développement web et montage vidéo." />
     <link rel="canonical" href="https://mathieuargibay.vercel.app/portfolio/choice.html" />
     <meta property="og:title" content="Portfolio – Mathieu Argibay" />
@@ -23,16 +23,18 @@
     <link rel="stylesheet" href="/css/style.css" />
     <!-- Style spécifique à la page de choix -->
     <link rel="stylesheet" href="/css/choice.css" />
-  </head>
-  <body>
+  <link rel="stylesheet" href="/css/professional.css">
+<script src="/script/professional.js" defer></script>
+</head>
+  <body class="ma-site ma-choice">
     <!-- Header marque / logo -->
-    <div class="nav-container">
-      <div class="logo show"><img src="/img/mayellow.png" alt="Logo" /></div>
+    <a class="ma-skip" href="#main-content">Aller au contenu</a>
+<nav class="ma-nav" aria-label="Navigation principale"><div class="ma-nav-inner">
+<a class="ma-brand" href="/"><img src="/img/mayellow.png" alt="" width="42" height="42"><span>Mathieu Argibay<small>Création digitale</small></span></a>
+<div class="ma-nav-links"><a href="/" >Accueil</a><a href="/#services">Services</a><a href="/portfolio/choice.html" aria-current="page">Réalisations</a><a class="ma-nav-cta" href="/#contact">Contact</a></div>
+</div></nav>
 
-    </div>
-      <a href="/index.html" class="back-home-btn">← Retour à l’accueil</a>
-
-    <div class="choice-page">
+    <main id="main-content" class="choice-page">
       <!-- Fond décoratif -->
       <div class="choice-bg-gradient"></div>
       <div class="choice-bg-grid"></div>
@@ -43,12 +45,12 @@
       <section class="choice-hero">
         <div class="choice-hero-label">// portfolio</div>
         <h1 class="choice-title">
-          Deux univers,<br />
+          Deux domaines,<br />
           <span>une même signature</span>
         </h1>
         <p class="choice-subtitle">
           Développement web &amp; montage vidéo réunis dans un même portfolio.
-          Choisis l’univers que tu veux explorer en premier.
+          Explorez les réalisations web ou vidéo selon votre projet.
         </p>
       </section>
 
@@ -64,9 +66,7 @@
 
             <h2 class="universe-title">Portfolio Web</h2>
             <p class="universe-text">
-              Sites vitrines, interfaces sur-mesure, UX soignée et intégration
-              pixel-perfect. Idéal pour voir ma façon de penser un produit de A
-              à Z.
+              Sites vitrines, boutiques en ligne et applications : découvrez les interfaces et les fonctionnalités que j’ai conçues.
             </p>
 
             <ul class="universe-tags">
@@ -78,7 +78,7 @@
             <div class="universe-cta">
               <span class="universe-icon">💻</span>
               <span class="universe-link-label">
-                Entrer dans le portfolio web
+                Découvrir les projets web
               </span>
             </div>
           </div>
@@ -133,7 +133,7 @@
             <div class="universe-cta">
               <span class="universe-icon">🎬</span>
               <span class="universe-link-label">
-                Entrer dans le portfolio vidéo
+                Découvrir les vidéos
               </span>
             </div>
           </div>

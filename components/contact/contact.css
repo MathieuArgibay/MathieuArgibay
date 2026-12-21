@@ -341,3 +341,20 @@
 .theme-switch:checked ~ .page .contact-block__message[data-type="success"] { color: #17653c; }
 .contact-fallback { font-size: .9rem; text-align: center; margin: .75rem 0 0; overflow-wrap: anywhere; }
 .contact-fallback a { color: inherit; text-decoration: underline; }
+
+/* Shared professional skin — contact behavior unchanged. */
+.ma-site .contact-block {padding:clamp(48px,7vw,88px) 20px;}
+.ma-site .contact-block__layout {max-width:1120px;gap:clamp(24px,5vw,64px);}
+.ma-site .contact-block__title {color:var(--ma-text);letter-spacing:-.04em;line-height:1.15;}
+.ma-site .contact-block__eyebrow {color:var(--ma-accent);font-weight:700;letter-spacing:.12em;}
+.ma-site .contact-block__subtitle {color:var(--ma-muted);}
+.ma-site .contact-block__form {background:var(--ma-surface);border:1px solid var(--ma-border);box-shadow:none;padding:clamp(16px,3vw,30px);min-width:0;}
+.ma-site .contact-block__form label {font-size:.84rem;font-weight:650;color:var(--ma-text);margin:0 0 7px;text-align:left;}
+.ma-site .contact-block__form input,.ma-site .contact-block__form textarea {background:var(--ma-bg);color:var(--ma-text);border:1px solid var(--ma-border);font-size:1rem;}
+.ma-site .contact-block__form input::placeholder,.ma-site .contact-block__form textarea::placeholder {color:var(--ma-muted);opacity:.85;}
+.ma-site .contact-block__form input:focus,.ma-site .contact-block__form textarea:focus {background:var(--ma-bg);border-color:var(--ma-accent);box-shadow:0 0 0 2px var(--ma-accent);}
+.ma-site .contact-block__submit {background:#a9a7ff;color:#15132c;border:0;border-radius:10px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;width:100%;box-shadow:none;}
+.ma-site .contact-block__rgpd,.ma-site .contact-fallback {color:var(--ma-muted);font-size:.82rem;line-height:1.6;overflow-wrap:anywhere;}
+.ma-site .contact-block__rgpd a,.ma-site .contact-fallback a {color:var(--ma-accent);}
+.ma-site .contact-block__captcha {max-width:100%;}
+@media(max-width:370px){.ma-site .contact-block{padding-inline:12px}.ma-site .contact-block__form{padding-inline:10px}}

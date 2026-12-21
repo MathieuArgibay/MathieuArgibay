@@ -4,16 +4,13 @@
       <p class="contact-block__eyebrow">Une idée en tête ?</p>
       <h2 class="contact-block__title">Parlons de votre projet</h2>
       <p class="contact-block__subtitle">
-        Besoin d’un site vitrine, d’un portfolio ou d’une présence en ligne
-        claire et professionnelle ? Décrivez-moi votre besoin, je vous répondrai
-        rapidement.
+        Un site web, une identité visuelle ou une vidéo ? Présentez-moi votre activité, votre idée et vos besoins pour que nous puissions en discuter.
       </p>
     </div>
 
     <div class="contact-block__card">
       <form class="contact-block__form" data-contact-form method="post">
-        <input
-          type="text"
+        <label for="contact-name">Votre nom</label><input id="contact-name" type="text"
           name="name"
           aria-label="Votre nom"
           maxlength="150"
@@ -22,8 +19,7 @@
           required
         />
 
-        <input
-          type="email"
+        <label for="contact-email">Votre adresse email</label><input id="contact-email" type="email"
           name="email"
           aria-label="Votre adresse email"
           maxlength="254"
@@ -32,11 +28,10 @@
           required
         />
 
-        <textarea
-          name="message"
+        <label for="contact-message">Votre projet</label><textarea id="contact-message" name="message"
           aria-label="Votre message"
           maxlength="5000"
-          placeholder="Votre message"
+          placeholder="Décrivez votre besoin, vos objectifs et vos délais…"
           rows="6"
           required
         ></textarea>
@@ -46,7 +41,7 @@
           data-sitekey="6LdjrA4rAAAAALCzaPx-8zlAnsViTq7YPaVziWG1"
         ></div>
 
-        <button type="submit" class="contact-block__submit">Envoyer</button>
+        <button type="submit" class="contact-block__submit">Envoyer ma demande</button>
 
         <div class="contact-block__rgpd">
           <span class="contact-block__rgpd-icon">ℹ️</span>

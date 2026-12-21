@@ -25,21 +25,20 @@
     <link rel="stylesheet" href="/css/accueil.css" />
     <!-- CSS spécifique pages légales -->
     <link rel="stylesheet" href="/css/legal.css" />
-  </head>
-  <body>
+  <link rel="stylesheet" href="/css/professional.css">
+<script src="/script/professional.js" defer></script>
+</head>
+  <body class="ma-site ma-legal">
     <!-- Toggle thème -->
     <input type="checkbox" id="theme-switch" class="theme-switch" />
-    <label
-      for="theme-switch"
-      class="theme-toggle"
-      aria-label="Changer de thème"
-    >
-      <i class="fas fa-sun icon-sun"></i>
-      <i class="fas fa-moon icon-moon"></i>
-    </label>
+    
 
-    <div class="page">
-      <main class="legal-page">
+    <div class="page"><a class="ma-skip" href="#main-content">Aller au contenu</a>
+<nav class="ma-nav" aria-label="Navigation principale"><div class="ma-nav-inner">
+<a class="ma-brand" href="/"><img src="/img/mayellow.png" alt="" width="42" height="42"><span>Mathieu Argibay<small>Création digitale</small></span></a>
+<div class="ma-nav-links"><a href="/" >Accueil</a><a href="/#services">Services</a><a href="/portfolio/choice.html" >Réalisations</a><a class="ma-nav-cta" href="/#contact">Contact</a><button class="ma-theme" type="button" aria-label="Changer le thème" aria-pressed="false">☀</button></div>
+</div></nav>
+      <main id="main-content" class="legal-page">
         <div class="legal-shell">
           <a href="/index.html" class="btn-ghost legal-back">
             <i class="fas fa-arrow-left"></i>
