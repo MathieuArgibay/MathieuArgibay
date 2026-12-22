@@ -100,3 +100,98 @@
 @media(max-width:760px){.ma-nav-inner{flex-wrap:wrap;gap:10px;padding:10px 16px}.ma-nav-links{width:100%;justify-content:space-between;gap:6px}.ma-site .ma-nav-links a{font-size:.76rem}.ma-site .ma-nav-links .ma-nav-cta{padding:6px 9px}.ma-theme{width:32px;height:32px}.ma-site [id]{scroll-margin-top:135px}.ma-hero{grid-template-columns:1fr;gap:30px;padding:45px 20px!important}.ma-services,.ma-work-grid,.ma-site.ma-web #projects .projects-grid{grid-template-columns:1fr}.ma-steps,.ma-site.ma-web .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ma-head-split{align-items:flex-start;flex-direction:column}.ma-site .ma-portfolio-hero{padding:45px 20px 30px}}
 @media(max-width:370px){.ma-steps,.ma-site.ma-web .skills-grid{grid-template-columns:1fr}.ma-nav-links{gap:4px}.ma-site .ma-nav-links a{font-size:.7rem}}
 @media(prefers-reduced-motion:reduce){.ma-site *, .ma-site *::before,.ma-site *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Un contrôle de thème identique, indépendamment des anciens styles de boutons. */
+.ma-site .ma-nav-links .ma-theme {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  font: 400 20px/1 system-ui, sans-serif;
+  background: var(--ma-surface);
+  color: var(--ma-text);
+  border: 1px solid var(--ma-border);
+  border-radius: 8px;
+  box-shadow: none;
+  transform: none;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.ma-site .ma-nav-links .ma-theme:hover {
+  background: var(--ma-raised);
+  color: var(--ma-text);
+  border-color: var(--ma-accent);
+  box-shadow: none;
+  transform: none;
+}
+.ma-site {color-scheme: dark;}
+.ma-site[data-ma-theme="light"] {color-scheme: light;}
+
+/* Cartes portfolio : garder le relief, sans rebond ni halo intense. */
+.ma-site.ma-choice .universe {
+  color: var(--ma-text);
+  transition: border-color .22s ease, background-color .22s ease, transform .22s ease;
+}
+.ma-site.ma-choice .universe::before {opacity: .18;}
+.ma-site.ma-choice .universe:hover::before {opacity: .28;}
+.ma-site.ma-choice .universe::after,
+.ma-site.ma-choice .universe:hover::after {display: none; animation: none;}
+.ma-site.ma-choice .visual-layer {opacity: .22; transform: none;}
+.ma-site.ma-choice .universe:hover .visual-layer {opacity: .32; filter: blur(18px); transform: none;}
+.ma-site.ma-choice .visual-card {
+  box-shadow: 0 8px 20px #0003;
+  transition: transform .24s ease, box-shadow .24s ease;
+}
+.ma-site.ma-choice .universe:hover .visual-card {
+  animation: none;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px #0004;
+}
+.ma-site.ma-choice .universe:hover .visual-card-inner img {transform: scale(1.02);}
+.ma-site.ma-choice .universe:hover .visual-floating-chip {transform: translateY(-2px);}
+.ma-site.ma-choice .universe-pill, .ma-site.ma-choice .universe-tags li,
+.ma-site.ma-choice .visual-floating-chip {
+  background: var(--ma-raised); border-color: var(--ma-border); color: var(--ma-text);
+}
+.ma-site.ma-choice .universe-mini {color: var(--ma-muted);}
+.ma-site.ma-choice .visual-play span {color: #fff;}
+.ma-site.ma-video .video-card {transition: border-color .22s ease, transform .22s ease; min-width: 0;}
+.ma-site.ma-video .video-card:hover {transform: translateY(-2px);}
+.ma-site.ma-video .video-card:hover .video-thumb img {transform: scale(1.02);}
+.ma-site.ma-video .video-thumb-overlay {background: #0004; color: #fff;}
+.ma-site.ma-video .video-duration {color: #fff;}
+.ma-site.ma-video .meta-item, .ma-site.ma-video .video-card-meta-list li,
+.ma-site.ma-video .filter-btn, .ma-site.ma-video .video-btn--ghost {
+  background: var(--ma-raised); border: 1px solid var(--ma-border); color: var(--ma-text);
+}
+.ma-site.ma-video .filter-btn--active, .ma-site.ma-video .filter-btn:hover {
+  background: var(--ma-surface); border-color: var(--ma-accent); color: var(--ma-accent);
+}
+.ma-site.ma-video .filter-btn--active {font-weight: 700;}
+.ma-site.ma-video .video-tag {color: var(--ma-accent); border-color: var(--ma-border); background: var(--ma-raised);}
+.ma-site.ma-video .video-modal-close {color: #fff;}
+.ma-site .choice-title span, .ma-site .video-title span {color: var(--ma-accent); background: none;}
+.ma-site .video-hero-label, .ma-site .choice-hero-label, .ma-site .legal-eyebrow {color: var(--ma-accent);}
+.ma-site .legal-card h2 {color: var(--ma-text);}
+.ma-site .legal-card section + section {border-color: var(--ma-border);}
+.ma-site .legal-summary, .ma-site .legal-summary a {background: var(--ma-raised); border-color: var(--ma-border);}
+.ma-site .legal-summary a:hover {color: var(--ma-text); background: var(--ma-surface); box-shadow: none;}
+.ma-site.ma-confirmation #confirmation h2 {color: var(--ma-text);}
+.ma-site .ma-project-status {font-size: .82rem; color: var(--ma-muted); font-weight: 600; margin-top: auto; padding-top: 16px;}
+.ma-site.ma-web .project-card .ma-project-status {margin: auto 20px 0; padding-top: 0;}
+.ma-site .ma-browser img {height: auto; aspect-ratio: 1332 / 833; object-fit: contain;}
+@media (max-width:760px) {
+  .ma-site .ma-nav-links .ma-theme {flex-basis: 34px; width: 34px; height: 34px; font-size: 19px;}
+}
+@media (hover:none), (prefers-reduced-motion:reduce) {
+  .ma-site.ma-choice .universe:hover .visual-card,
+  .ma-site.ma-choice .universe:hover .visual-card-inner img,
+  .ma-site.ma-choice .universe:hover .visual-floating-chip,
+  .ma-site.ma-video .video-card:hover,
+  .ma-site.ma-video .video-card:hover .video-thumb img {transform: none;}
+}
