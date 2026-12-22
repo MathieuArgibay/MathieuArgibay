@@ -28,6 +28,13 @@
           required
         />
 
+        <label for="contact-service">Prestation souhaitée (facultatif)</label>
+        <select id="contact-service" name="service">
+          <option value="">À définir ensemble</option>
+          <option>Site web</option><option>Identité visuelle</option>
+          <option>Montage vidéo</option><option>Communication digitale</option>
+          <option>Plusieurs prestations</option>
+        </select>
         <label for="contact-message">Votre projet</label><textarea id="contact-message" name="message"
           aria-label="Votre message"
           maxlength="5000"
@@ -53,7 +60,7 @@
           </span>
 
           <div class="contact-block__rgpd-tooltip">
-            Les informations saisies dans ce formulaire (nom, email, message)
+            Les informations saisies dans ce formulaire (nom, email, prestation éventuelle et message)
             sont utilisées uniquement pour répondre à votre demande de contact.
             Elles ne sont pas conservées à des fins commerciales. Ce formulaire
             utilise EmailJS pour l’envoi des messages et Google reCAPTCHA pour

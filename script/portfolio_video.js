@@ -39,22 +39,12 @@ document.querySelectorAll(".open-video").forEach((btn) => {
     const videoURL = new URL(btn.getAttribute("data-video"));
     videoURL.searchParams.set("autoplay", "1");
     iframe.src = videoURL.href;
-    modal.classList.add("active");
+    modal.showModal();
   });
 });
 
-function closeVideo() {
-  modal.classList.remove("active");
-  iframe.removeAttribute("src");
-}
-closeBtn.addEventListener("click", closeVideo);
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && modal.classList.contains("active")) closeVideo();
-});
-
-modal.addEventListener("click", (e) => {
-  if (e.target === modal) {
-    modal.classList.remove("active");
-    iframe.removeAttribute("src");
-  }
+closeBtn.addEventListener("click", () => modal.close());
+modal.addEventListener("close", () => iframe.removeAttribute("src"));
+modal.addEventListener("click", event => {
+  if (event.target === modal) modal.close();
 });

@@ -76,7 +76,9 @@
       form.setAttribute("aria-busy", "true");
       if (loader) loader.style.display = "flex";
       setMessage(form, "Envoi du message…");
-      const values = { name: name.value, email: email.value, message: message.value };
+      const service = form.elements.namedItem("service")?.value;
+      const body = service ? "Prestation souhaitée : " + service + "\n\n" + message.value : message.value;
+      const values = { name: name.value, email: email.value, message: body };
       try {
         await window.emailjs.send(serviceId, contactTemplate, {
           ...values,

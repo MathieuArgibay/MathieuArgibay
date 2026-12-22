@@ -55,26 +55,10 @@
       <header class="video-hero">
         <p class="video-hero-label">Portfolio vidéo</p>
         <h1 class="video-title">
-          Donne vie à tes
-          <span>histoires en mouvement</span>
+          Des vidéos pour <span>raconter votre histoire.</span>
         </h1>
-        <p class="video-subtitle">
-          Montage de contenus courts pour les réseaux, vidéos YouTube,
-          storytelling et projets clients. Un univers fluide et dynamique fait
-          pour capter l’attention.
-        </p>
-
-        <div class="video-hero-meta">
-          <div class="meta-item">
-            <span class="meta-label">Formats</span>
-            <span class="meta-value">Reels, Shorts, YouTube, clips promo</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Services</span>
-            <span class="meta-value">Montage, habillage, sous-titres</span>
-          </div>
-        </div>
-      </header>
+        <p class="video-subtitle">Du format court au documentaire, découvrez mes montages pour les réseaux sociaux et YouTube.</p>
+        </header>
 
       <!-- FILTRES JS -->
       <section class="video-filters">
@@ -85,19 +69,19 @@
         <button class="filter-btn" data-filter="long">
           Longs formats / YouTube
         </button>
-        
+
       </section>
 
       <!-- GRILLE VIDÉOS -->
       <section class="video-grid" aria-label="Projets vidéo">
-        
+
 
         <!-- CARD – Histoire du drapeau français -->
         <article class="video-card video-card--long" data-category="long">
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
               <img loading="lazy"
-                src="/img/MiniatureDrapeauFr2.png"
+                src="/img/preview/MiniatureDrapeauFr2.webp"
                 alt="Histoire du drapeau français"
               />
               <div class="video-thumb-overlay">
@@ -144,7 +128,7 @@
         <article class="video-card video-card--short" data-category="short">
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
-              <img loading="lazy" src="/img/voyage.png" alt="voyage en images" />
+              <img loading="lazy" src="/img/preview/voyage.webp" alt="voyage en images" />
               <div class="video-thumb-overlay">
                 <span class="play-icon">▶</span>
               </div>
@@ -189,7 +173,7 @@
           <div class="video-thumb-wrapper">
             <div class="video-thumb">
               <img loading="lazy"
-                src="/img/LaStrasbourgeoise.png"
+                src="/img/preview/LaStrasbourgeoise.webp"
                 alt="Miniature du Short YouTube : La Strasbourgeoise"
               />
               <div class="video-thumb-overlay">
@@ -243,7 +227,7 @@
     <div data-footer></div>
 
     <!-- MODAL VIDEO -->
-    <div id="video-modal" class="video-modal">
+    <dialog id="video-modal" class="video-modal" aria-label="Lecture vidéo">
       <div class="video-modal-content">
         <button type="button" class="video-modal-close" aria-label="Fermer la vidéo">&times;</button>
         <iframe
@@ -254,7 +238,7 @@
           allowfullscreen
         ></iframe>
       </div>
-    </div>
+    </dialog>
 
     <script src="/components/footer/footer.js"></script>
     <!-- Filtres vidéos -->
