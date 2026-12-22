@@ -37,13 +37,21 @@
       const response = await fetch("/components/contact/contact.html");
       if (!response.ok) throw new Error("Composant contact indisponible");
       const html = await response.text();
-      targets.forEach(target => { target.innerHTML = html; });
+      targets.forEach(target => {
+        const faq = target.querySelector(".ma-faq");
+        target.innerHTML = html;
+        if (faq) target.querySelector(".contact-block__layout").append(faq);
+      });
       if (typeof window.initContactForms !== "function") throw new Error("Script de contact indisponible");
       window.initContactForms();
       if (location.hash === "#contact") document.getElementById("contact")?.scrollIntoView();
     } catch (error) {
       console.error("Chargement du contact :", error);
-      targets.forEach(target => { target.innerHTML = fallback; });
+      targets.forEach(target => {
+        const faq = target.querySelector(".ma-faq");
+        target.innerHTML = fallback;
+        if (faq) target.append(faq);
+      });
       return;
     }
 
